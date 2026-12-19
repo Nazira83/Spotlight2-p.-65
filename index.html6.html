@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotlight 2: My Letters! — Phonetics (10 Игр-Экзамен v2)</title>
+<style>
+  :root {
+    --bg1: #FF007F;
+    --bg2: #FFD93D;
+    --bg3: #00F5D4;
+    --bg4: #4D96FF;
+    --bg5: #9B5DE5;
+    --card: #FFFFFF;
+    --text: #1E293B;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body {
+    margin: 0;
+    padding: 15px;
+    background: linear-gradient(135deg, #FF007F 0%, #FF9E00 28%, #00F5D4 62%, #4D96FF 100%);
+    min-height: 100vh;
+    color: var(--text);
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.97);
+    border-radius: 26px;
+    padding: 22px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.22);
+    border: 5px solid #FFD93D;
+  }
+  header {
+    text-align: center;
+    padding-bottom: 16px;
+    border-bottom: 3px dashed #9B5DE5;
+  }
+  h1 {
+    margin: 0 0 6px;
+    font-size: 1.85rem;
+    background: linear-gradient(90deg, #FF007F, #9B5DE5, #2563EB);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .progress-wrap {
+    width: 100%;
+    max-width: 520px;
+    height: 16px;
+    background: #E2E8F0;
+    border-radius: 20px;
+    margin: 10px auto;
+    overflow: hidden;
+    border: 2px solid #CBD5E1;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #FF007F, #FFD93D, #10B981);
+    transition: width 0.3s ease;
+  }
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 12px;
+  }
+  .badge {
+    background: #FFD93D;
+    color: #1E293B;
+    font-weight: 900;
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 1.05rem;
+    box-shadow: 0 4px 0 #D97706;
+  }
+  .btn {
+    border: none;
+    padding: 10px 15px;
+    border-radius: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.92rem;
+    transition: transform 0.1s;
+    color: #fff;
+  }
+  .btn:active { transform: translateY(2px); }
+  .btn-pink { background: #FF007F; box-shadow: 0 4px 0 #B8005C; }
+  .btn-blue { background: #4D96FF; box-shadow: 0 4px 0 #2563EB; }
+  .btn-green { background: #10B981; box-shadow: 0 4px 0 #047857; }
+  .btn-purple { background: #9B5DE5; box-shadow: 0 4px 0 #6D28D9; }
+  .btn-orange { background: #F97316; box-shadow: 0 4px 0 #C2410C; }
+
+  .timer-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #EFF6FF;
+    padding: 6px 12px;
+    border-radius: 14px;
+    border: 2px solid #4D96FF;
+    font-weight: 800;
+  }
+  select, input[type="text"] {
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: 2px solid #CBD5E1;
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+
+  .panel {
+    display: none;
+    margin-top: 18px;
+    padding: 18px;
+    border-radius: 18px;
+    background: #FFFBEB;
+    border: 3px solid #F59E0B;
+  }
+  .panel.active { display: block; }
+  .cheat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .cheat-card {
+    background: #fff;
+    padding: 12px;
+    border-radius: 14px;
+    border-left: 6px solid #FF007F;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+  }
+  .cheat-card h4 { margin: 0 0 6px; color: #9B5DE5; }
+
+  .nav-games {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: 8px;
+    margin: 18px 0;
+  }
+  .game-tab {
+    padding: 10px 8px;
+    border-radius: 12px;
+    border: 2px solid #E2E8F0;
+    background: #F8FAFC;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    font-size: 0.88rem;
+    transition: all 0.15s;
+  }
+  .game-tab.active {
+    background: #4D96FF;
+    color: #fff;
+    border-color: #2563EB;
+    transform: scale(1.03);
+  }
+  .game-tab.done {
+    background: #D1FAE5;
+    border-color: #10B981;
+    color: #065F46;
+  }
+
+  .game-card {
+    display: none;
+    background: #FFFFFF;
+    border-radius: 20px;
+    padding: 20px;
+    border: 3px solid #9B5DE5;
+    box-shadow: 0 8px 20px rgba(155, 93, 229, 0.12);
+  }
+  .game-card.active { display: block; }
+  .game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #F1F5F9;
+  }
+  .game-title { font-size: 1.3rem; font-weight: 800; color: #1E293B; margin: 0; }
+  .game-score { background: #F3E8FF; color: #6D28D9; padding: 6px 14px; border-radius: 20px; font-weight: 800; }
+
+  .q-box {
+    background: #F8FAFC;
+    padding: 16px;
+    border-radius: 16px;
+    margin-bottom: 14px;
+    border: 2px solid #E2E8F0;
+  }
+  .q-word {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #FF007F;
+    letter-spacing: 1px;
+    margin: 6px 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .speak-btn {
+    background: #FFD93D;
+    border: none;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #D97706;
+  }
+  .options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .opt-btn {
+    background: #fff;
+    border: 3px solid #4D96FF;
+    color: #1E293B;
+    padding: 10px 18px;
+    border-radius: 14px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .opt-btn:hover { background: #EFF6FF; }
+  .opt-btn.correct { background: #10B981; color: #fff; border-color: #059669; }
+  .opt-btn.wrong { background: #EF4444; color: #fff; border-color: #DC2626; }
+
+  .letter-tiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .tile {
+    background: #FFD93D;
+    border: 2px solid #F59E0B;
+    padding: 10px 15px;
+    border-radius: 12px;
+    font-size: 1.3rem;
+    font-weight: 900;
+    cursor: pointer;
+    user-select: none;
+  }
+  .tile.used { opacity: 0.35; pointer-events: none; }
+  .built-word {
+    min-height: 48px;
+    background: #EFF6FF;
+    border: 2px dashed #4D96FF;
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: #1D4ED8;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .cert-box {
+    background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+    border: 8px double #F59E0B;
+    border-radius: 24px;
+    padding: 25px;
+    text-align: center;
+  }
+  .cert-title {
+    font-size: 2.1rem;
+    font-weight: 900;
+    color: #D97706;
+    margin: 5px 0;
+    text-transform: uppercase;
+  }
+  .cert-fields {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 15px 0;
+  }
+  .cert-stars {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #FF007F;
+    margin: 12px 0;
+  }
+  .show-all-mode .game-card { display: block !important; margin-bottom: 20px; }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .container { box-shadow: none; border: none; }
+    header, .nav-games, .game-card, #cheatPanel, .no-print { display: none !important; }
+    #certPanel { display: block !important; border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="container" id="mainContainer">
+  <header>
+    <h1>🌟 Экзамен по фонетике: My Letters! (Spotlight 2) 🌟</h1>
+    <div style="font-weight:600; color:#475569;">10 интерактивных игр • 41 слово (стр. 65) • Максимум: 300 звёзд!</div>
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="top-bar">
+      <div class="badge">⭐ Звёзды: <span id="totalStars">0</span> / 300</div>
+      <button class="btn btn-pink" onclick="toggleMusic()" id="musicBtn">🎵 Музыка: ВКЛ</button>
+      <button class="btn btn-orange" onclick="togglePanel('cheatPanel')">📖 Шпаргалка</button>
+      <button class="btn btn-green" onclick="togglePanel('certPanel')">🏆 Сертификат</button>
+      <button class="btn btn-purple" onclick="toggleShowAll()" id="showAllBtn">📋 Все 10 игр списком</button>
+      <button class="btn btn-blue" onclick="resetAllExam()">🔄 Сбросить экзамен</button>
+      <div class="timer-box">
+        <span>⏱️</span>
+        <select id="timerSelect">
+          <option value="300">5 мин</option>
+          <option value="600" selected>10 мин</option>
+          <option value="900">15 мин</option>
+          <option value="1200">20 мин</option>
+        </select>
+        <span id="timerDisplay">10:00</span>
+        <button class="btn btn-blue" style="padding:5px 10px; font-size:0.85rem;" onclick="startTimer()" id="timerBtn">Старт</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="cheatPanel" class="panel">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 style="margin:0; color:#B45309;">📖 Шпаргалка: Правила чтения гласных (стр. 65)</h3>
+      <button class="btn btn-pink" onclick="togglePanel('cheatPanel')">Закрыть ✖</button>
+    </div>
+    <div class="cheat-grid">
+      <div class="cheat-card" style="border-color:#FF007F;">
+        <h4>Буква A a</h4>
+        <div><b>[æ] (краткий «э»):</b> в закрытом слоге (заканчивается на согласную): <i>cat, hat, ant, lamp, flag</i>.</div>
+        <div style="margin-top:5px;"><b>[eɪ] (как в алфавите):</b> с немой <b>-e</b> на конце: <i>snake, cake, lake, plane</i>.</div>
+      </div>
+      <div class="cheat-card" style="border-color:#4D96FF;">
+        <h4>Буква E e</h4>
+        <div><b>[e] (краткий «е»):</b> в закрытом слоге: <i>bed, red, pen, egg, nest</i>.</div>
+        <div style="margin-top:5px;"><b>[i:] (долгий «и»):</b> сочетание <b>ee</b>: <i>tree, sheep, queen</i>.</div>
+      </div>
+      <div class="cheat-card" style="border-color:#10B981;">
+        <h4>Буква I i</h4>
+        <div><b>[ɪ] (краткий «и»):</b> в закрытом слоге: <i>pin, pig, fish, ship, milk</i>.</div>
+        <div style="margin-top:5px;"><b>[aɪ] (как в алфавите):</b> с немой <b>-e</b> на конце: <i>kite, bike, five, nine</i>.</div>
+      </div>
+      <div class="cheat-card" style="border-color:#F59E0B;">
+        <h4>Буква O o</h4>
+        <div><b>[ɒ] (краткий «о»):</b> в закрытом слоге: <i>dog, fox, box, frog</i>.</div>
+        <div style="margin-top:5px;"><b>[əʊ] (как в алфавите):</b> с немой <b>-e</b> на конце: <i>nose, rose, home</i>.</div>
+      </div>
+      <div class="cheat-card" style="border-color:#9B5DE5;">
+        <h4>Буква U u</h4>
+        <div><b>[ʌ] (краткий «а»):</b> в закрытом слоге: <i>bus, cup, sun, jug</i>.</div>
+        <div style="margin-top:5px;"><b>[ju:] / [u:]:</b> с немой <b>-e</b> на конце: <i>tube, flute</i>.</div>
+      </div>
+      <div class="cheat-card" style="border-color:#06B6D4;">
+        <h4>Буква Y y и сочетания</h4>
+        <div><b>Y y:</b> в начале слова <b>[j]</b> (<i>yacht, yellow</i>), на конце ударного слога <b>[aɪ]</b> (<i>fly, sky</i>).</div>
+        <div style="margin-top:5px;"><b>Согласные:</b> <b>sh</b> [ʃ] (<i>ship, fish, sheep</i>), <b>qu</b> [kw] (<i>queen</i>).</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="certPanel" class="panel">
+    <div class="cert-box">
+      <div style="font-size:2.5rem;">🎓🏅🌟</div>
+      <div class="cert-title">Сертификат Знатока Фонетики</div>
+      <p style="font-size:1.1rem; font-weight:600;">Настоящим подтверждается, что ученик(ца)</p>
+      <div class="cert-fields">
+        <input type="text" id="studentName" placeholder="Имя и Фамилия ученика" style="width:240px; text-align:center;">
+        <input type="text" id="studentClass" placeholder="Класс (например, 2А)" style="width:160px; text-align:center;">
+        <input type="text" id="certDate" placeholder="Дата" style="width:140px; text-align:center;">
+      </div>
+      <div style="margin: 10px 0;">
+        <label style="font-weight:700; color:#92400E;">Порог для получения сертификата: </label>
+        <select id="thresholdSelect" onchange="updateTotalStars()">
+          <option value="150">150 звёзд (Базовый)</option>
+          <option value="210" selected>210 звёзд (Отличник)</option>
+          <option value="270">270 звёзд (Гранд-мастер)</option>
+          <option value="300">300 звёзд (Абсолютный рекорд)</option>
+        </select>
+      </div>
+      <p style="font-size:1.05rem;">успешно прошёл(ла) экзаменационный марафон из 10 игр по теме<br><b>«Spotlight 2: My Letters! — Phonetics (стр. 65)»</b></p>
+      <div class="cert-stars">Результат: <span id="certStars">0</span> / 300 ⭐</div>
+      <div id="certStatus" style="font-size:1.2rem; font-weight:800; color:#B45309; margin-bottom:15px;"></div>
+      <div class="no-print" style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn btn-green" onclick="window.print()">🖨️ Распечатать / Сохранить в PDF</button>
+        <button class="btn btn-pink" onclick="togglePanel('certPanel')">Скрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-games" id="navGames"></div>
+  <div id="gamesWrapper"></div>
+</div>
+
+<script>
+const WORDS = [
+  {w:"cat", tr:"кот", rule:"A [æ]", sound:"[æ]", type:"closed", miss:"c_t", ch:"a", opts:["a","e","i"], pair:"hat"},
+  {w:"hat", tr:"шляпа", rule:"A [æ]", sound:"[æ]", type:"closed", miss:"h_t", ch:"a", opts:["a","o","u"], pair:"cat"},
+  {w:"ant", tr:"муравей", rule:"A [æ]", sound:"[æ]", type:"closed", miss:"_nt", ch:"a", opts:["a","e","u"], pair:"lamp"},
+  {w:"lamp", tr:"лампа", rule:"A [æ]", sound:"[æ]", type:"closed", miss:"l_mp", ch:"a", opts:["a","o","e"], pair:"flag"},
+  {w:"flag", tr:"флаг", rule:"A [æ]", sound:"[æ]", type:"closed", miss:"fl_g", ch:"a", opts:["a","i","u"], pair:"ant"},
+  {w:"snake", tr:"змея", rule:"A + e [eɪ]", sound:"[eɪ]", type:"magic_e", miss:"sn_ke", ch:"a", opts:["a","e","i"], pair:"cake"},
+  {w:"cake", tr:"торт", rule:"A + e [eɪ]", sound:"[eɪ]", type:"magic_e", miss:"c_ke", ch:"a", opts:["a","o","u"], pair:"lake"},
+  {w:"lake", tr:"озеро", rule:"A + e [eɪ]", sound:"[eɪ]", type:"magic_e", miss:"l_ke", ch:"a", opts:["a","i","e"], pair:"plane"},
+  {w:"plane", tr:"самолёт", rule:"A + e [eɪ]", sound:"[eɪ]", type:"magic_e", miss:"pl_ne", ch:"a", opts:["a","o","e"], pair:"snake"},
+
+  {w:"bed", tr:"кровать", rule:"E [e]", sound:"[e]", type:"closed", miss:"b_d", ch:"e", opts:["e","a","i"], pair:"red"},
+  {w:"red", tr:"красный", rule:"E [e]", sound:"[e]", type:"closed", miss:"r_d", ch:"e", opts:["e","a","o"], pair:"pen"},
+  {w:"pen", tr:"ручка", rule:"E [e]", sound:"[e]", type:"closed", miss:"p_n", ch:"e", opts:["e","i","u"], pair:"egg"},
+  {w:"egg", tr:"яйцо", rule:"E [e]", sound:"[e]", type:"closed", miss:"_gg", ch:"e", opts:["e","a","o"], pair:"nest"},
+  {w:"nest", tr:"гнездо", rule:"E [e]", sound:"[e]", type:"closed", miss:"n_st", ch:"e", opts:["e","i","a"], pair:"bed"},
+  {w:"tree", tr:"дерево", rule:"EE [i:]", sound:"[i:]", type:"digraph", miss:"tr_e", ch:"e", opts:["e","a","o"], pair:"sheep"},
+  {w:"sheep", tr:"овечка", rule:"EE [i:]", sound:"[i:]", type:"digraph", miss:"sh_ep", ch:"e", opts:["e","i","a"], pair:"queen"},
+  {w:"queen", tr:"королева", rule:"EE [i:]", sound:"[i:]", type:"digraph", miss:"qu_en", ch:"e", opts:["e","a","u"], pair:"tree"},
+
+  {w:"pin", tr:"булавка", rule:"I [ɪ]", sound:"[ɪ]", type:"closed", miss:"p_n", ch:"i", opts:["i","e","a"], pair:"pig"},
+  {w:"pig", tr:"поросёнок", rule:"I [ɪ]", sound:"[ɪ]", type:"closed", miss:"p_g", ch:"i", opts:["i","e","o"], pair:"fish"},
+  {w:"fish", tr:"рыба", rule:"I [ɪ]", sound:"[ɪ]", type:"closed", miss:"f_sh", ch:"i", opts:["i","e","u"], pair:"ship"},
+  {w:"ship", tr:"корабль", rule:"I [ɪ]", sound:"[ɪ]", type:"closed", miss:"sh_p", ch:"i", opts:["i","o","a"], pair:"milk"},
+  {w:"milk", tr:"молоко", rule:"I [ɪ]", sound:"[ɪ]", type:"closed", miss:"m_lk", ch:"i", opts:["i","e","u"], pair:"pin"},
+  {w:"kite", tr:"воздушный змей", rule:"I + e [aɪ]", sound:"[aɪ]", type:"magic_e", miss:"k_te", ch:"i", opts:["i","a","e"], pair:"bike"},
+  {w:"bike", tr:"велосипед", rule:"I + e [aɪ]", sound:"[aɪ]", type:"magic_e", miss:"b_ke", ch:"i", opts:["i","o","u"], pair:"five"},
+  {w:"five", tr:"пять", rule:"I + e [aɪ]", sound:"[aɪ]", type:"magic_e", miss:"f_ve", ch:"i", opts:["i","e","a"], pair:"nine"},
+  {w:"nine", tr:"девять", rule:"I + e [aɪ]", sound:"[aɪ]", type:"magic_e", miss:"n_ne", ch:"i", opts:["i","a","o"], pair:"kite"},
+
+  {w:"dog", tr:"собака", rule:"O [ɒ]", sound:"[ɒ]", type:"closed", miss:"d_g", ch:"o", opts:["o","a","u"], pair:"fox"},
+  {w:"fox", tr:"лиса", rule:"O [ɒ]", sound:"[ɒ]", type:"closed", miss:"f_x", ch:"o", opts:["o","e","i"], pair:"box"},
+  {w:"box", tr:"коробка", rule:"O [ɒ]", sound:"[ɒ]", type:"closed", miss:"b_x", ch:"o", opts:["o","u","a"], pair:"frog"},
+  {w:"frog", tr:"лягушка", rule:"O [ɒ]", sound:"[ɒ]", type:"closed", miss:"fr_g", ch:"o", opts:["o","a","e"], pair:"dog"},
+  {w:"nose", tr:"нос", rule:"O + e [əʊ]", sound:"[əʊ]", type:"magic_e", miss:"n_se", ch:"o", opts:["o","a","u"], pair:"rose"},
+  {w:"rose", tr:"роза", rule:"O + e [əʊ]", sound:"[əʊ]", type:"magic_e", miss:"r_se", ch:"o", opts:["o","i","e"], pair:"home"},
+  {w:"home", tr:"дом", rule:"O + e [əʊ]", sound:"[əʊ]", type:"magic_e", miss:"h_me", ch:"o", opts:["o","u","a"], pair:"nose"},
+
+  {w:"bus", tr:"автобус", rule:"U [ʌ]", sound:"[ʌ]", type:"closed", miss:"b_s", ch:"u", opts:["u","a","o"], pair:"cup"},
+  {w:"cup", tr:"чашка", rule:"U [ʌ]", sound:"[ʌ]", type:"closed", miss:"c_p", ch:"u", opts:["u","o","e"], pair:"sun"},
+  {w:"sun", tr:"солнце", rule:"U [ʌ]", sound:"[ʌ]", type:"closed", miss:"s_n", ch:"u", opts:["u","a","i"], pair:"jug"},
+  {w:"jug", tr:"кувшин", rule:"U [ʌ]", sound:"[ʌ]", type:"closed", miss:"j_g", ch:"u", opts:["u","o","a"], pair:"bus"},
+  {w:"tube", tr:"тюбик", rule:"U + e [ju:]", sound:"[ju:]", type:"magic_e", miss:"t_be", ch:"u", opts:["u","o","i"], pair:"flute"},
+  {w:"flute", tr:"флейта", rule:"U + e [u:]", sound:"[u:]", type:"magic_e", miss:"fl_te", ch:"u", opts:["u","a","e"], pair:"tube"},
+
+  {w:"fly", tr:"муха / летать", rule:"Y [aɪ]", sound:"[aɪ]", type:"y_rule", miss:"fl_", ch:"y", opts:["y","i","e"], pair:"sky"},
+  {w:"yacht", tr:"яхта", rule:"Y [j]", sound:"[j]", type:"y_rule", miss:"_acht", ch:"y", opts:["y","j","i"], pair:"yellow"}
+];
+
+const GAMES_META = [
+  { id: 1, title: "1. Звуковой детектив", desc: "Определи правильный звук выделенной гласной в слове (5 вопросов по 6 ⭐)" },
+  { id: 2, title: "2. Магия немой -E", desc: "Выбери тип слога: открытый (с немой -e) или закрытый (5 вопросов по 6 ⭐)" },
+  { id: 3, title: "3. Вставь гласную", desc: "Какая буква убежала из слова? (5 вопросов по 6 ⭐)" },
+  { id: 4, title: "4. Переводчик фонетикс", desc: "Найди правильный перевод английского слова (5 вопросов по 6 ⭐)" },
+  { id: 5, title: "5. Собери слово", desc: "Нажимай на плитки с буквами по порядку, чтобы собрать слово (5 вопросов по 6 ⭐)" },
+  { id: 6, title: "6. Лишнее слово", desc: "Найди слово, в котором гласная читается по-другому (5 вопросов по 6 ⭐)" },
+  { id: 7, title: "7. Рифмоплёт", desc: "Подбери слово, которое рифмуется с заданным по правилам чтения (5 вопросов по 6 ⭐)" },
+  { id: 8, title: "8. Аудио-угадайка", desc: "Послушай слово (нажми 🔊) и выбери его написание (5 вопросов по 6 ⭐)" },
+  { id: 9, title: "9. Правда или Ложь", desc: "Верно ли указан звук для этого слова? (5 вопросов по 6 ⭐)" },
+  { id: 10, title: "10. Финальный блиц", desc: "Экзаменационный микс по всем 41 словам! (5 вопросов по 6 ⭐)" }
+];
+
+let scores = Array(10).fill(0);
+let showAll = false;
+
+let audioCtx = null;
+let musicPlaying = false;
+let musicInterval = null;
+
+function initAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function playTone(freq, dur = 0.2, type = 'sine', vol = 0.08) {
+  try {
+    initAudio();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur);
+  } catch(e) {}
+}
+
+function playSfx(ok) {
+  if (ok) {
+    playTone(523.25, 0.12, 'triangle', 0.15);
+    setTimeout(() => playTone(659.25, 0.12, 'triangle', 0.15), 100);
+    setTimeout(() => playTone(783.99, 0.25, 'triangle', 0.15), 200);
+  } else {
+    playTone(220, 0.2, 'sawtooth', 0.12);
+    setTimeout(() => playTone(180, 0.3, 'sawtooth', 0.12), 180);
+  }
+}
+
+const MELODY = [523, 659, 784, 659, 587, 698, 880, 698, 523, 659, 784, 1046, 880, 784, 659, 587];
+let noteIdx = 0;
+
+function startMusic() {
+  if (musicPlaying) return;
+  musicPlaying = true;
+  document.getElementById('musicBtn').textContent = '🎵 Музыка: ВКЛ';
+  musicInterval = setInterval(() => {
+    if (musicPlaying) {
+      playTone(MELODY[noteIdx % MELODY.length], 0.28, 'sine', 0.035);
+      noteIdx++;
+    }
+  }, 420);
+}
+
+function toggleMusic() {
+  initAudio();
+  if (musicPlaying) {
+    musicPlaying = false;
+    clearInterval(musicInterval);
+    document.getElementById('musicBtn').textContent = '🔇 Музыка: ВЫКЛ';
+  } else {
+    startMusic();
+  }
+}
+
+document.body.addEventListener('click', () => {
+  if (!audioCtx) startMusic();
+}, { once: true });
+
+function speakWord(word) {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(word);
+    u.lang = 'en-US';
+    u.rate = 0.85;
+    window.speechSynthesis.speak(u);
+  }
+}
+
+let timerSec = 600;
+let timerInt = null;
+function startTimer() {
+  if (timerInt) {
+    clearInterval(timerInt);
+    timerInt = null;
+    document.getElementById('timerBtn').textContent = 'Старт';
+    return;
+  }
+  timerSec = parseInt(document.getElementById('timerSelect').value, 10);
+  document.getElementById('timerBtn').textContent = 'Пауза';
+  updateTimerUI();
+  timerInt = setInterval(() => {
+    timerSec--;
+    updateTimerUI();
+    if (timerSec <= 0) {
+      clearInterval(timerInt);
+      timerInt = null;
+      alert('⏰ Время экзамена вышло! Проверь свои звёзды и открой сертификат!');
+    }
+  }, 1000);
+}
+function updateTimerUI() {
+  const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+  const s = String(timerSec % 60).padStart(2, '0');
+  document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+}
+document.getElementById('timerSelect').addEventListener('change', (e) => {
+  if (!timerInt) {
+    timerSec = parseInt(e.target.value, 10);
+    updateTimerUI();
+  }
+});
+
+function togglePanel(id) {
+  const el = document.getElementById(id);
+  const wasActive = el.classList.contains('active');
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  if (!wasActive) el.classList.add('active');
+}
+
+function toggleShowAll() {
+  showAll = !showAll;
+  const cont = document.getElementById('mainContainer');
+  const btn = document.getElementById('showAllBtn');
+  if (showAll) {
+    cont.classList.add('show-all-mode');
+    btn.textContent = '📑 По одной игре';
+  } else {
+    cont.classList.remove('show-all-mode');
+    btn.textContent = '📋 Все 10 игр списком';
+  }
+}
+
+function updateTotalStars() {
+  const sum = scores.reduce((a, b) => a + b, 0);
+  document.getElementById('totalStars').textContent = sum;
+  document.getElementById('certStars').textContent = sum;
+  document.getElementById('progressBar').style.width = `${Math.min(100, (sum / 300) * 100)}%`;
+
+  const threshold = parseInt(document.getElementById('thresholdSelect').value, 10);
+  const statusEl = document.getElementById('certStatus');
+  if (sum >= threshold) {
+    statusEl.style.color = '#059669';
+    statusEl.textContent = `🎉 ПОЗДРАВЛЯЕМ! Порог в ${threshold} ⭐ пройден! Сертификат официально подтверждён!`;
+  } else {
+    statusEl.style.color = '#B45309';
+    statusEl.textContent = `⏳ Для подтверждения сертификата осталось набрать ещё ${threshold - sum} ⭐`;
+  }
+
+  GAMES_META.forEach((g, idx) => {
+    const tab = document.getElementById(`tab-${g.id}`);
+    const sc = document.getElementById(`gscore-${g.id}`);
+    if (sc) sc.textContent = `${scores[idx]} / 30 ⭐`;
+    if (tab && scores[idx] >= 30) tab.classList.add('done');
+  });
+}
+
+function addScore(gameIdx, pts) {
+  scores[gameIdx] = Math.min(30, scores[gameIdx] + pts);
+  updateTotalStars();
+}
+
+function shuffle(arr) {
+  return [...arr].sort(() => Math.random() - 0.5);
+}
+
+function resetAllExam() {
+  scores = Array(10).fill(0);
+  initGames();
+  updateTotalStars();
+}
+
+function initGames() {
+  const nav = document.getElementById('navGames');
+  const wrap = document.getElementById('gamesWrapper');
+  nav.innerHTML = '';
+  wrap.innerHTML = '';
+
+  GAMES_META.forEach((g) => {
+    const tab = document.createElement('div');
+    tab.className = 'game-tab' + (g.id === 1 ? ' active' : '');
+    tab.id = `tab-${g.id}`;
+    tab.textContent = g.title;
+    tab.onclick = () => selectGame(g.id);
+    nav.appendChild(tab);
+
+    const card = document.createElement('div');
+    card.className = 'game-card' + (g.id === 1 ? ' active' : '');
+    card.id = `game-${g.id}`;
+    card.innerHTML = `
+      <div class="game-header">
+        <div>
+          <h2 class="game-title">${g.title}</h2>
+          <div style="color:#64748B; font-size:0.92rem; margin-top:4px;">${g.desc}</div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span class="game-score" id="gscore-${g.id}">0 / 30 ⭐</span>
+          <button class="btn btn-blue" style="padding:6px 12px; font-size:0.85rem;" onclick="renderGameBody(${g.id})">🔄 Заново</button>
+        </div>
+      </div>
+      <div id="gbody-${g.id}"></div>
+    `;
+    wrap.appendChild(card);
+    renderGameBody(g.id);
+  });
+}
+
+function selectGame(id) {
+  document.querySelectorAll('.game-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.game-card').forEach(c => c.classList.remove('active'));
+  document.getElementById(`tab-${id}`).classList.add('active');
+  document.getElementById(`game-${id}`).classList.add('active');
+}
+
+function handleChoice(btn, isCorrect, gameIdx) {
+  const parent = btn.parentElement;
+  if (parent.dataset.answered) return;
+  parent.dataset.answered = '1';
+  if (isCorrect) {
+    btn.classList.add('correct');
+    playSfx(true);
+    addScore(gameIdx, 6);
+  } else {
+    btn.classList.add('wrong');
+    playSfx(false);
+    Array.from(parent.children).forEach(b => {
+      if (b.dataset.ok === '1') b.classList.add('correct');
+    });
+  }
+}
+
+function renderGameBody(id) {
+  scores[id - 1] = 0;
+  document.getElementById(`tab-${id}`).classList.remove('done');
+  updateTotalStars();
+
+  const body = document.getElementById(`gbody-${id}`);
+  body.innerHTML = '';
+  const sample = shuffle(WORDS).slice(0, 5);
+
+  if (id === 1) {
+    const allSounds = ["[æ]", "[eɪ]", "[e]", "[i:]", "[ɪ]", "[aɪ]", "[ɒ]", "[əʊ]", "[ʌ]", "[ju:]"];
+    sample.forEach((item, i) => {
+      const distractors = shuffle(allSounds.filter(s => s !== item.sound)).slice(0, 2);
+      const opts = shuffle([item.sound, ...distractors]);
+      const q = document.createElement('div');
+      q.className = 'q-box';
+      q.innerHTML = `
+        <div><b>Вопрос ${i+1}/5:</b> Какой звук даёт гласная в слове?</div>
+        <div class="q-word">${item.w} <button class="speak-btn" onclick="speakWord('${item.w}')">🔊</button></div>
+        <div class="options">
+          ${opts.map(o => `<button class="opt-btn" data-ok="${o === item.sound ? 1 : 0}" onclick="handleChoice(this, ${o === item.sound}, 0)">${o}</button>`).join('')}
+        </div>
+      `;
+      body.appendChild(q);
+    });
+  } else if (id === 2) {
+    const pool = shuffle(WORDS.filter(w => w.type === 'closed' || w.type === 'magic_e')).slice(0, 5);
+    pool.forEach((item, i) => {
+      const isMagic = item.type === 'magic_e';
+      const q = document.createElement('div');
+      q.className = 'q-box';
+      q.innerHTML = `
+        <div><b>Вопрос ${i+1}/5:</b> Какой это тип слога?</div>
+        <div class="q-word">${item.w} <button class="speak-btn" onclick="speakWord('${item.w}')">🔊</button></div>
+        <div class="options">
+          <button class="opt-btn" data-ok="${!isMagic ? 1 : 0}" onclick="handleChoice(this, ${!isMagic}, 1)">Закрытый (краткий звук)</button>
+          <button class="opt-btn" data-ok="${isMagic ? 1 : 0}" onclick="handleChoice(this, ${isMagic}, 1)">Открытый с немой -E (как в алфавите)</button>
+        </div>
+      `;
+      body.appendChild(q);
+    });
+  } else if (id === 3) {
+    sample.forEach((item, i) => {
+      const opts = shuffle(item.opts);
+      const q = document.createElement('div');
+      q.className = 'q-box';
+      q.innerHTML = `
+        <div><b>Вопрос ${i+1}/5:</b> Вставь пропущенную букву (подсказка: <i>${item.tr}</i>):</div>
+        <div class="q-word">${item.miss} <button class="speak-btn" onclick="speakWord('${item.w}')">🔊</button></div>
+        <div class="options">
+          ${opts.map(o => `<button class="opt-btn" data-ok="${o === item.ch ? 1 : 0}" onclick="handleChoice(this, ${o === item.ch}, 2)">${o}</button>`).join('')}
+        </div>
+      `;
+      body.appendChild(q);
+    });
+  } else if (id === 4) {
+    sample.forEach((item, i) => {
+      const others = shuffle(WORDS.filter(w => w.w !== item.w)).slice(0, 2).map(w => w.tr);
+      const opts = shuffle([item.tr, ...others]);
+      const q = document.createElement('div');
+      q.className = 'q-box';
+      q.innerHTML = `
+        <div><b>Вопрос ${i+1}/5:</b> Выбери перевод слова:</div>
+        <div class="q-word">${item.w} <button class="speak-btn" onclick="speakWord('${item.w}')">🔊</button></div>
+        <div class="options">
+          ${opts.map(o => `<button class="opt-btn" data-ok="${o === item.tr ? 1 : 0}" onclick="handleChoice(this, ${o === item.tr}, 3)">${o}</button>`).join('')}
+        </div>
+      `;
+      body.appendChild(q);
+    });
+  } else if (id === 5) {
+    const shortWords = shuffle(WORDS.filter(w => w.w.length <= 5)).slice(0, 5);
+    shortWords.forEach((item, i) => {
+      const letters = shuffle(item.w.split(''));
+      const q = document.createElement('div');
+      q.className = 'q-box';
+      const builtId = `built-5-${i}`;
+      const tilesId = `tiles-5-${i}`;
+      q.innerHTML = `
+        <div><b>Вопрос ${i+1}/5:</b> Собери английское слово <b>«${item.tr}»</b> <button class="speak-btn" onclick="speakWord('${item.w}')">🔊</button></div>
+        <div class="built-word" id="${builtId}"></div>
+        <div class="letter-tiles" id="${tilesId}">
+          ${letters.map((ch) => `<div class="tile" data-ch="${ch}" onclick="pickLetter(this, '${item.w}', '${builtId}', '${tilesId}')">${ch}</div>`).join('')}
+        </div>
+        <button class="btn btn-orange" style="padding:5px 10px; font-size:0.85rem;" onclick="resetTiles('${builtId}', '${tilesId}')">Сбросить слово</button>
+      `;
+      body.appendChild(q);
+    });
+  } else if (id === 6) {
+    const groups = [
+      { base: ["cat","hat","lamp"], odd: "snake" },
+      { base: ["bed","red","pen"], odd: "tree" },
+      { base: ["pin","pig","fish"], odd: "kite" },
+      { base: ["dog","fox","box"], odd: "nose" },
+      { base: ["bus","cup","sun"], odd: "flute" },
+      { base: ["cake","lake","plane"], odd: "ant" },
+      { base: ["bike","five","nine"], odd: "milk" }
+    ];
+    shuffle(groups).slice(0, 5).forEach((grp, i) => {
+      const opts = shuffle([...grp.base, grp.odd]);
+      const q = document.createElement('div');
+      q.className = 'q-box';
+      q.innerHTML = `
+        <div><b>Вопрос ${i+1}/5:</b> Найди лишнее слово (гласная читается иначе):</div>
+        <div class="options">
+          ${opts.map(o => `<button class="opt-btn" data-ok="${o === grp.odd ? 1 : 0}" onclick="handleChoice(this, ${o === grp.odd}, 5)">${o}</button>`).join('')}
+        </div>
+      `;
+      body.appendChild(q);
+    });
+  } else if (id === 7) {
+    sample.forEach((item, i) => {
+      const others = shuffle(WORDS.filter(w => w.w !== item.w && w.w !== item.pair)).slice(0, 2).map(w => w.w);
+      const opts = shuffle([item.pair, ...others]);
+      const q = document.createElement('div');
+      q.className = 'q-box';
+      q.innerHTML = `
+        <div><b>Вопрос ${i+1}/5:</b> Какое слово рифмуется со словом <b>${item.w}</b> (${item.sound})?</div>
+        <div class="options">
+          ${opts.map(o => `<button class="opt-btn" data-ok="${o === item.pair ? 1 : 0}" onclick="handleChoice(this, ${o === item.pair}, 6)">${o}</button>`).join('')}
+        </div>
+      `;
+      body.appendChild(q);
+    });
+  } else if (id === 8) {
+    sample.forEach((item, i) => {
+      const others = shuffle(WORDS.filter(w => w.w !== item.w)).slice(0, 2).map(w => w.w);
+      const opts = shuffle([item.w, ...others]);
+      const q = document.createElement('div');
+      q.className = 'q-box';
+      q.innerHTML = `
+        <div><b>Вопрос ${i+1}/5:</b> Нажми на динамик, послушай слово и выбери его: <button class="speak-btn" onclick="speakWord('${item.w}')">🔊</button></div>
+        <div class="options">
+          ${opts.map(o => `<button class="opt-btn" data-ok="${o === item.w ? 1 : 0}" onclick="handleChoice(this, ${o === item.w}, 7)">${o}</button>`).join('')}
+        </div>
+      `;
+      body.appendChild(q);
+    });
+  } else if (id === 9) {
+    sample.forEach((item, i) => {
+      const isTrue = Math.random() > 0.45;
+      const shownRule = isTrue ? item.rule : shuffle(WORDS.filter(w => w.rule !== item.rule))[0].rule;
+      const q = document.createElement('div');
+      q.className = 'q-box';
+      q.innerHTML = `
+        <div><b>Вопрос ${i+1}/5:</b> Верно ли правило для слова <b>${item.w}</b> → <b>${shownRule}</b>?</div>
+        <div class="options">
+          <button class="opt-btn" data-ok="${isTrue ? 1 : 0}" onclick="handleChoice(this, ${isTrue}, 8)">✅ Правда</button>
+          <button class="opt-btn" data-ok="${!isTrue ? 1 : 0}" onclick="handleChoice(this, ${!isTrue}, 8)">❌ Ложь</button>
+        </div>
+      `;
+      body.appendChild(q);
+    });
+  } else if (id === 10) {
+    sample.forEach((item, i) => {
+      const others = shuffle(WORDS.filter(w => w.rule !== item.rule)).slice(0, 2).map(w => w.rule);
+      const opts = shuffle([item.rule, ...others]);
+      const q = document.createElement('div');
+      q.className = 'q-box';
+      q.innerHTML = `
+        <div><b>Блиц ${i+1}/5:</b> Выбери правильную формулу чтения для <b>${item.w}</b> (${item.tr}):</div>
+        <div class="options">
+          ${opts.map(o => `<button class="opt-btn" data-ok="${o === item.rule ? 1 : 0}" onclick="handleChoice(this, ${o === item.rule}, 9)">${o}</button>`).join('')}
+        </div>
+      `;
+      body.appendChild(q);
+    });
+  }
+}
+
+function pickLetter(tile, targetWord, builtId, tilesId) {
+  const built = document.getElementById(builtId);
+  if (built.dataset.done) return;
+  tile.classList.add('used');
+  built.textContent += tile.dataset.ch;
+  if (built.textContent.length === targetWord.length) {
+    if (built.textContent === targetWord) {
+      built.dataset.done = '1';
+      built.style.background = '#D1FAE5';
+      built.style.borderColor = '#10B981';
+      built.style.color = '#065F46';
+      built.textContent += ' ✅';
+      playSfx(true);
+      addScore(4, 6);
+    } else {
+      built.style.background = '#FEE2E2';
+      built.style.borderColor = '#EF4444';
+      playSfx(false);
+    }
+  }
+}
+
+function resetTiles(builtId, tilesId) {
+  const built = document.getElementById(builtId);
+  if (built.dataset.done) return;
+  built.textContent = '';
+  built.style.background = '#EFF6FF';
+  built.style.borderColor = '#4D96FF';
+  document.getElementById(tilesId).querySelectorAll('.tile').forEach(t => t.classList.remove('used'));
+}
+
+document.getElementById('certDate').value = new Date().toLocaleDateString('ru-RU');
+initGames();
+</script>
+</body>
+</html>
